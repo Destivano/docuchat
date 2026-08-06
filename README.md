@@ -9,6 +9,7 @@
   <img alt="ChromaDB" src="https://img.shields.io/badge/ChromaDB-vector%20store-1C1C1C?style=flat&logo=databricks&logoColor=white">
   <img alt="Ollama" src="https://img.shields.io/badge/Ollama-llama3.2%3A3b-000000?style=flat&logo=ollama&logoColor=white">
   <img alt="Docker" src="https://img.shields.io/badge/Docker-ready-2496ED?style=flat&logo=docker&logoColor=white">
+  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat">
 </p>
 
 DocuChat is a fully local Retrieval-Augmented Generation (RAG) app that lets you chat with your own PDF documents. It chunks and embeds your files with `sentence-transformers`, stores the vectors in a local ChromaDB collection, retrieves the most relevant chunks for a given question, and passes them as context to a locally-running `llama3.2:3b` model via [Ollama](https://ollama.com) — so your documents and questions never leave your machine. A Streamlit UI talks to a FastAPI backend that wraps the whole retrieval + generation pipeline behind a single `/chat` endpoint.
@@ -133,3 +134,7 @@ This starts a simple REPL: type a question at the `Ask:` prompt and it prints th
 - `data/` and `chroma_db/` are git-ignored — you need to create `data/` yourself and populate it with PDFs before running `ingest.py`.
 - The embedding model and Ollama model are currently hard-coded (`all-MiniLM-L6-v2` and `llama3.2:3b` respectively); there are no environment variables or config files to change them — edit `ingest.py`/`rag.py` directly if you want a different model.
 - `chat_test.py` and `embed_test.py` are small standalone scripts used to sanity-check the Ollama chat endpoint and the embedding model in isolation; they aren't part of the app's runtime path.
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
